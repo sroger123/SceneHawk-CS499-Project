@@ -175,9 +175,6 @@ export default function AboutPage() {
           lead="SceneHawk finds films by the experience they give you: the dread, the warmth, the laughter. It reads thousands of real reviews with a model we trained ourselves, builds an emotional profile for every film, and shows the evidence behind every pick."
           actions={
             <div className="flex flex-wrap gap-3">
-              <Link href="/chat" className={`${buttonClass("primary")} group`}>
-                Try the feelings chat <Arrow />
-              </Link>
               <Link href="/search" className={buttonClass("secondary")}>
                 Start a search
               </Link>
@@ -490,9 +487,6 @@ export default function AboutPage() {
           Tell it how you want to <Em>feel.</Em>
         </h2>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link href="/chat" className={`${buttonClass("primary", "lg")} group`}>
-            Try the feelings chat <Arrow />
-          </Link>
           <Link href="/catalog" className={buttonClass("secondary", "lg")}>
             Browse the analysis
           </Link>

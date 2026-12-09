@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Search" };
 
-// The main search: the same query step as /chat. The request is read into
+// The request is read into
 // feelings, story words and genres, then Supabase's match_films() ranks films
 // by the feelings table (filled offline by our model) and the description
 // table. The four-system research prototype lives at /search/prototype.

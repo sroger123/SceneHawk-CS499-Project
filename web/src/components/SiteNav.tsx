@@ -8,7 +8,6 @@ import { buttonClass, containerClass } from "@/components/ui";
 
 const NAV = [
   { label: "Search", href: "/search" },
-  { label: "Chat", href: "/chat" },
   { label: "Analysis", href: "/catalog" },
   { label: "Collections", href: "/collections" },
   { label: "About", href: "/about" },

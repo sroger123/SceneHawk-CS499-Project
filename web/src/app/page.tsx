@@ -29,7 +29,7 @@ const HOME_PROMPTS = [
   "a funny road trip movie",
 ];
 
-// The main search, as it works today (/search and /chat).
+// The main search, as it works today (/search).
 const STEPS = [
   {
     title: "You say how you want to feel",
@@ -130,30 +130,34 @@ export default function Home() {
   return (
     <div>
       {/* ─── Hero ─────────────────────────────────────────── */}
-      {/* Kept on purpose: the team chose this headline over a plainer one. */}
+      
+      {/* ─── Hero ─────────────────────────────────────────── */}
       <Container>
-        <header className="pb-[clamp(48px,8vh,96px)] pt-[clamp(40px,8vh,80px)]">
+        <header className="py-[clamp(28px,5vh,56px)] text-center">
           <Image
             src="/scenehawk-logo.webp"
-            alt=""
-            aria-hidden
+            alt="SceneHawk"
             width={1000}
             height={429}
             priority
-            className="mb-8 h-auto w-[min(420px,80vw)]"
+            className="mx-auto mb-4 h-auto w-[min(560px,88vw)]"
           />
-          <Eyebrow className="mb-6">Film discovery by feeling</Eyebrow>
-          <h1 className="max-w-[18ch] font-display text-[clamp(38px,7vw,88px)] leading-[1.02] tracking-[-0.03em]">
-            Describe the film
-            <br />
-            you want to <Em>feel.</Em>
+
+          <Eyebrow className="mb-4 uppercase tracking-[0.16em] text-white">
+            Film discovery by feeling
+          </Eyebrow>
+
+          <h1 className="max-w-none whitespace-normal font-display text-[clamp(28px,4vw,58px)] leading-[1.08] tracking-[-0.03em] min-[640px]:whitespace-nowrap">
+            Describe the film you want to <Em>feel.</Em>
           </h1>
-          <p className="mt-7 max-w-[54ch] text-[clamp(16px,2vw,20px)] leading-[1.55] text-fg-muted">
+
+          <p className="mx-auto mt-4 max-w-[54ch] text-[clamp(16px,2vw,20px)] leading-[1.5] text-fg-muted">
             SceneHawk recommends films by how they made real viewers feel. A
             model we trained reads their reviews, gives every film an emotional
             profile, and shows the evidence behind every pick.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3.5">
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3.5">
             <Link href="/search" className={`${buttonClass("primary", "lg")} group`}>
               Start a search <Arrow />
             </Link>
@@ -163,6 +167,7 @@ export default function Home() {
           </div>
         </header>
       </Container>
+
 
             {/* ─── Quick search examples ───────────────────────── */}
       <section className="border-t border-line">
@@ -263,9 +268,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <Link href="/chat" className={`${buttonClass("secondary", "lg")} group mt-8`}>
-          Try the feelings chat <Arrow />
-        </Link>
       </Band>
 
       {/* ─── The research prototype ───────────────────────── */}
