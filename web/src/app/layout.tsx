@@ -103,9 +103,6 @@ export default function RootLayout({
           <Link href="/search" className="text-sm text-fg-muted transition-colors hover:text-accent">
             Search films
           </Link>
-          <Link href="/chat" className="text-sm text-fg-muted transition-colors hover:text-accent">
-            Feelings chat
-          </Link>
           <Link href="/catalog" className="text-sm text-fg-muted transition-colors hover:text-accent">
             Film catalog
           </Link>
