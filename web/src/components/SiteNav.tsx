@@ -60,9 +60,6 @@ export default function SiteNav() {
 
           <div className="hidden items-center gap-[clamp(16px,3vw,32px)] min-[720px]:flex">
             {NAV.map((n) => link(n))}
-            <Link href="/search" className={buttonClass("light")}>
-              Start a search
-            </Link>
           </div>
 
           <button
@@ -89,9 +86,6 @@ export default function SiteNav() {
             className="mt-[18px] flex flex-col gap-1 border-t border-line pt-4 min-[720px]:hidden"
           >
             {NAV.map((n) => link(n, "px-0.5 py-2.5"))}
-            <Link href="/search" className={`${buttonClass("light")} mt-2`}>
-              Start a search
-            </Link>
           </div>
         )}
       </nav>
