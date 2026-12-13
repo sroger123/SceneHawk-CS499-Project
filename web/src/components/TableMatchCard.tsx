@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, Tag } from "@/components/ui";
 import type { FeelingMatch } from "@/lib/feelings/search";
 
@@ -7,12 +8,15 @@ import type { FeelingMatch } from "@/lib/feelings/search";
 export default function TableMatchCard({
   film,
   rank,
+  query,
 }: {
   film: FeelingMatch;
   rank?: number;
+  /** The search text, so "More like this" can keep it in the URL. */
+  query?: string;
 }) {
   const feelings = Object.entries(film.feelings).sort((a, b) => b[1] - a[1]);
-  const quote = film.evidence?.trim();
+  const quotes = film.quotes;
 
   return (
     <Card className="p-5 sm:p-6">
@@ -82,14 +86,41 @@ export default function TableMatchCard({
             </p>
           )}
 
-          {quote && (
-            <p className="mt-3 text-xs leading-relaxed text-fg-subtle">
-              <span className="text-fg-faint">
-                From a review{film.evidenceFeeling ? ` (${film.evidenceFeeling})` : ""}:
-              </span>{" "}
-              “{quote}
-              {film.evidence && film.evidence.length >= 280 ? "…" : ""}”
-            </p>
+          {quotes.length > 0 && (
+            <div className="mt-4 border-l-2 border-accent/40 pl-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-fg-faint">
+                Why this movie
+              </p>
+              <ul className="mt-1.5 space-y-2">
+                {quotes.map((q, i) => (
+                  <li key={i} className="text-xs leading-relaxed text-fg-subtle">
+                    {q.feeling && (
+                      <span className="text-fg-faint">
+                        A review the model read as <span className="text-fg-muted">{q.feeling}</span>
+                        {q.score > 0 && (
+                          <span className="tabular-nums"> ({q.score.toFixed(2)})</span>
+                        )}
+                        :
+                      </span>
+                    )}{" "}
+                    “{q.text}
+                    {q.text.length >= 280 ? "…" : ""}”
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {query !== undefined && (
+            <div className="mt-4">
+              <Link
+                href={`/search?q=${encodeURIComponent(query)}&like=${film.tmdbId}`}
+                className="text-xs font-medium text-accent hover:underline"
+                title="Find films whose top feelings and genres match this one"
+              >
+                More like this →
+              </Link>
+            </div>
           )}
         </div>
       </div>
