@@ -10,6 +10,7 @@ import {
   storyUnmatchedNote,
   supabaseConfig,
   type FeelingSearch,
+  type Refine,
 } from "@/lib/feelings/search";
 
 export const dynamic = "force-dynamic";
@@ -47,10 +48,17 @@ function Chip({ label, values }: { label: string; values: string[] }) {
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; refine?: string; like?: string }>;
 }) {
-  const { q: rawQ = "" } = await searchParams;
+  const { q: rawQ = "", refine: rawRefine, like: rawLike } = await searchParams;
   const q = rawQ.trim().slice(0, 500);
+  const refine: Refine | undefined =
+    rawRefine === "lighter" || rawRefine === "intense" ? rawRefine : undefined;
+  const likeId = Number(rawLike);
+  const like = Number.isInteger(likeId) && likeId > 0 ? likeId : undefined;
+  const base = `/search?q=${encodeURIComponent(q)}`;
+  const withRefine = (r: Refine) =>
+    `${base}${like ? `&like=${like}` : ""}${refine === r ? "" : `&refine=${r}`}`;
   const configured = supabaseConfig() !== null;
 
   let result: FeelingSearch | null = null;
@@ -59,7 +67,7 @@ export default async function SearchPage({
   if (configured) {
     try {
       if (q) {
-        result = await searchByFeeling(q, RESULTS);
+        result = await searchByFeeling(q, RESULTS, { refine, like });
       } else {
         filmCount = (await searchStatus())?.films_with_feelings ?? null;
       }
@@ -157,6 +165,22 @@ export default async function SearchPage({
             )}
           </div>
 
+          {result?.refined && (
+            <div className="mt-6">
+              <Notice>
+                {result.refined.likeTitle
+                  ? `Showing films that feel like ${result.refined.likeTitle}`
+                  : "Showing your search"}
+                {result.refined.refine === "lighter" && ", made lighter (heavy feelings avoided)"}
+                {result.refined.refine === "intense" && ", made more intense (tense and thrilled added)"}
+                .{" "}
+                <Link href={base} className="underline hover:text-fg">
+                  Back to the original results
+                </Link>
+              </Notice>
+            </div>
+          )}
+
           {films[0]?.genreRelaxed && (
             <div className="mt-6">
               <Notice>Too few films had every genre you asked for, so the genre filter was loosened.</Notice>
@@ -176,13 +200,30 @@ export default async function SearchPage({
                 {films.length} result{films.length === 1 ? "" : "s"}
               </span>
             </div>
+            {result?.check === "ok" && (
+              <div className="flex flex-wrap items-center gap-2 pb-2">
+                <span className="text-xs text-fg-faint">Refine:</span>
+                <Link
+                  href={withRefine("lighter")}
+                  className={pillClass(refine === "lighter")}
+                >
+                  Lighter
+                </Link>
+                <Link
+                  href={withRefine("intense")}
+                  className={pillClass(refine === "intense")}
+                >
+                  More intense
+                </Link>
+              </div>
+            )}
             {films.length === 0 && (
               <Card className="p-6 text-sm text-fg-subtle">
                 {offTopic ? OFF_TOPIC_REPLY : NO_MATCH_REPLY}
               </Card>
             )}
             {films.map((f, idx) => (
-              <TableMatchCard key={f.tmdbId} film={f} rank={idx + 1} />
+              <TableMatchCard key={f.tmdbId} film={f} rank={idx + 1} query={q} />
             ))}
           </div>
 
